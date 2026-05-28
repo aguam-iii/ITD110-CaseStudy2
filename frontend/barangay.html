@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangays & Sectors</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>ICVDRI Dashboard</h2></div>
+        <ul class="sidebar-nav">
+            <li><a href="index.html"><span class="icon">📊</span> Dashboard</a></li>
+            <li><a href="volunteer.html"><span class="icon">⛑️</span> Volunteers</a></li>
+            <li><a href="team.html"><span class="icon">🚒</span> Response Teams</a></li>
+            <li><a href="barangay.html" class="active"><span class="icon">📍</span> Barangays</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>List of Barangays & Sectors</h1>
+
+            <div class="form-container">
+                <h2 id="form-title">ADD: Barangay/Sector</h2>
+                <form id="barangay-form">
+                    <input type="hidden" id="barangay-id">
+                    <div class="form-group">
+                        <label for="name">Official Barangay Name</label>
+                        <input type="text" id="name" placeholder="Enter barangay name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="currentIncident">Description of Incident</label>
+                        <input type="text" id="currentIncident" placeholder="None, Flood, Structural Fire, Earthquake, etc...">
+                    </div>
+                    <div class="form-group">
+                        <label for="urgencyLevel">Incident Level</label>
+                        <select id="urgencyLevel">
+                            <option value="Low">Low (Green - Stable/No Emergency)</option>
+                            <option value="Medium">Medium (Yellow - Post-Incident/Post-Disaster)</option>
+                            <option value="High">High (Red - Active Incident/Disaster)</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submit-btn">Add Sector</button>
+                        <button type="button" class="btn-secondary hidden" id="cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h2>Barangay/Sector Status Board</h2>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="barangay-search" placeholder="Search barangay name or incident..." style="padding:6px; border-radius:4px; border:1px solid #ccc;">
+                        <button class="btn-secondary" id="barangay-search-btn" style="padding:6px 12px;">🔍 Search</button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Barangay Name</th>
+                            <th>On-Site Incident</th>
+                            <th>Incident Level</th>
+                            <th>Assigned Units/Teams</th>
+                        </tr>
+                    </thead>
+                    <tbody id="barangay-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script src="js/barangay.js"></script>
+</body>
+</html>

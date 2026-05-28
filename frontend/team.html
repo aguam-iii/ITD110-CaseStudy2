@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Response Teams</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>ICVDRI Dashboard</h2></div>
+        <ul class="sidebar-nav">
+            <li><a href="index.html"><span class="icon">📊</span> Dashboard</a></li>
+            <li><a href="volunteer.html"><span class="icon">⛑️</span> Volunteers</a></li>
+            <li><a href="team.html" class="active"><span class="icon">🚒</span> Response Teams</a></li>
+            <li><a href="barangay.html"><span class="icon">📍</span> Barangays</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>List of Response Teams & Task Units</h1>
+
+            <div class="form-container">
+                <h2 id="form-title">ADD: New Task Unit/Response Team</h2>
+                <form id="team-form">
+                    <input type="hidden" id="team-id">
+                    <div class="form-group">
+                        <label for="teamName">Name of Unit</label>
+                        <input type="text" id="teamName" placeholder="Enter team name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Classification/Function</label>
+                        <select id="type">
+                            <option value="Search & Rescue">Search & Rescue</option>
+                            <option value="Evacuation Efforts">Evacuation Efforts</option>
+                            <option value="Relief Distribution">Relief Distribution</option>
+                            <option value="Medical Aid">Medical Aid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="barangays">Assign Unit on a Barangay/Sector (Hold Ctrl to link multiple)</label>
+                        <select id="barangays" multiple style="height:110px;"></select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submit-btn">Add Unit/Team</button>
+                        <button type="button" class="btn-secondary hidden" id="cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h2>Response Team/Task Unit Assignments</h2>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="team-search" placeholder="Search teams by name or type..." style="padding:6px; border-radius:4px; border:1px solid #ccc;">
+                        <button class="btn-secondary" id="team-search-btn" style="padding:6px 12px;">🔍 Search</button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Unit Name</th>
+                            <th>Classification/Function</th>
+                            <th>Number of Volunteers</th>
+                            <th>Assigned Barangays/Sectors</th>
+                        </tr>
+                    </thead>
+                    <tbody id="team-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script src="js/team.js"></script>
+</body>
+</html>

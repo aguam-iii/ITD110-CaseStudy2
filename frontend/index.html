@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Overview Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>ICVDRI Dashboard</h2></div>
+        <ul class="sidebar-nav">
+            <li><a href="index.html" class="active"><span class="icon">📊</span> Dashboard</a></li>
+            <li><a href="volunteer.html"><span class="icon">⛑️</span> Volunteers</a></li>
+            <li><a href="team.html"><span class="icon">🚒</span> Response Teams</a></li>
+            <li><a href="barangay.html"><span class="icon">📍</span> Barangays</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h1>Iligan City Volunteers' Disaster Response Initiative: Overview</h1>
+                <button class="btn-primary" id="btn-backup">📥 Download JSON Backup</button>
+            </div>
+
+            <div class="metric-grid">
+                <div class="metric-card info"><p>Total Registered Volunteers</p><h3 id="m-total-vol">0</h3></div>
+                <div class="metric-card success"><p>Available Volunteers</p><h3 id="m-avail-vol">0</h3></div>
+                <div class="metric-card"><p>Response Teams</p><h3 id="m-total-teams">0</h3></div>
+                <div class="metric-card alert"><p>Critical Areas (High/Med Risk)</p><h3 id="m-crit-bar">0</h3></div>
+            </div>
+
+            <div class="graph-container">
+                <h2>Graph Map</h2>
+                <p style="font-size: 0.85rem; color:#64748b; margin-bottom: 12px;">
+                    🟢 Green: Available Volunteer | 🟠 Orange: Assigned Volunteer | 🔵 Blue: Task Unit | 🔴 Red: Active Disaster | 🟡 Yellow: Post-Disaster
+                </p>
+                <div id="network-canvas"></div>
+            </div>
+        </div>
+    </main>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Registry</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>ICVDRI Dashboard</h2></div>
+        <ul class="sidebar-nav">
+            <li><a href="index.html"><span class="icon">📊</span> Dashboard</a></li>
+            <li><a href="volunteer.html" class="active"><span class="icon">⛑️</span> Volunteers</a></li>
+            <li><a href="team.html"><span class="icon">🚒</span> Response Teams</a></li>
+            <li><a href="barangay.html"><span class="icon">📍</span> Barangays</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Volunteer Registry</h1>
+
+            <div class="form-container">
+                <h2 id="form-title">ADD: New Volunteer Responder</h2>
+                <form id="volunteer-form">
+                    <input type="hidden" id="volunteer-id">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Contact Number</label>
+                        <input type="text" id="phone" placeholder="Enter contact number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="skills">Special Skills (Comma separated)</label>
+                        <input type="text" id="skills" placeholder="First Aid, etc...">
+                    </div>
+                    <div class="form-group">
+                        <label for="team-select">Team Assignment</label>
+                        <select id="team-select"><option value="">Unassigned</option></select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submit-btn">Add Volunteer</button>
+                        <button type="button" class="btn-secondary hidden" id="cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h2>Registered Volunteer Responders</h2>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="search-skill" placeholder="Search name, phone, or skills..." style="padding: 6px; border-radius:4px; border:1px solid #ccc;">
+                        <button class="btn-secondary" id="btn-search" style="padding:6px 12px;">🔍 Search</button>
+                    </div>
+                </div>
+
+                <div id="bulk-controls" style="margin-bottom: 12px; padding: 10px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px;" class="hidden">
+                    <span style="font-size:0.9rem; font-weight:600;">Group Action: </span>
+                    <select id="bulk-team-select" style="width:200px; padding:4px; margin: 0 8px;"></select>
+                    <button class="btn-primary" id="btn-bulk-deploy" style="padding:4px 12px; font-size:0.85rem;">Execute Group Assignment</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;"><input type="checkbox" id="select-all-volunteers"></th>
+                            <th>Full Name</th>
+                            <th>Contact Number</th>
+                            <th>Special Skills</th>
+                            <th>Status</th>
+                            <th>Assigned Unit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="volunteer-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script src="js/volunteer.js"></script>
+</body>
+</html>
